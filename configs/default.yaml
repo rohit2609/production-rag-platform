@@ -1,0 +1,21 @@
+app:
+  name: production-rag-platform
+  environment: local
+ingestion:
+  data_dir: data
+  supported_extensions: [".pdf", ".docx", ".xlsx", ".csv"]
+chunking:
+  strategy: recursive
+  chunk_size: 900
+  chunk_overlap: 150
+retrieval:
+  vector_store: faiss
+  top_k: 6
+  rerank_top_k: 4
+  hybrid: true
+security:
+  upload_max_mb: 50
+  api_auth_header: X-API-Key
+monitoring:
+  output_path: outputs/monitoring_report.json
+
